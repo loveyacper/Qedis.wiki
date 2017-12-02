@@ -14,6 +14,11 @@
 ## Qedis的来源
   2014年底初学`C++11`，即兴想山寨一个简单的Redis练手。最初只实现了一些简单的数据结构指令，后来陆续加入了AOF、RDB持久化，主从复制，发布订阅等功能。在一年后的2015年10月，`Qedis`已初具雏形了，可以使用`redis-benchmark`测试性能，而后惊奇的发现性能数据竟然比`Redis`还要略好。证明我算是个及格的`C++11`程序员，更验证了C++标准库的高效率，完全不输对应的`Redis`中C实现的数据结构。
 
+## 如何构建和运行
+
+   ```bash
+   make && cd bin && ./qedis_server
+   ```
 ## Qedis代码结构介绍
 * QBase
   
@@ -38,6 +43,10 @@
 
   该目录提供了动态库，包含了几个我扩展的命令。比如LDEL命令，提供index，从list中删除该index对应的元素。
   你可以通过发送命令`module load your_dynamic_lib`来载入动态库，让Qedis在运行时支持添加自定义命令的功能。
+
+* Qedis.xcodeproj
+
+  xcode工程文件。
 
 * leveldb
 
